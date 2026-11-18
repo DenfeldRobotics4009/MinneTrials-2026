@@ -32,11 +32,11 @@ public class ManipulatorSubsystem extends SubsystemBase{
     }
 
     private void goToDesiredLinearActuatorPos() {
-
+        // MOTOR SPEED: OUT = NEGATIVE, IN = POSITIVE
     }
 
     private void retractLinearActuator() {
-
+        
     }
 
     private void goToDesiredPivotPos() {
@@ -46,8 +46,6 @@ public class ManipulatorSubsystem extends SubsystemBase{
     @Override
     public void periodic() {
         io.updateInputs(inputs);
-
-        
 
         if (!atDesiredPosition()) {
             if (inputs.linearActuatorPosition == 0) {
@@ -61,6 +59,5 @@ public class ManipulatorSubsystem extends SubsystemBase{
             goToDesiredLinearActuatorPos();
             goToLastPivotPosition();
         }
-        
     }
 }

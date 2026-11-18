@@ -48,8 +48,12 @@ public final class Constants {
     }
 
     // TODO get id for these
-    public static final int pivotMotorID = 0;
-    public static final int linearActuatorMotorID = 0;
-    public static final int manipulatorMotorID = 0;
+    public static final int pivotMotorID = 6;
+    public static final int linearActuatorMotorID = 7;
+    public static final int manipulatorMotorID = 8;
   }
+
+
+
+
 }
