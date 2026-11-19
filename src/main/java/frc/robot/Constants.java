@@ -28,32 +28,4 @@ public final class Constants {
     /** Replaying from a log file. */
     REPLAY
   }
-
-  public static final class ManipulatorConstants {
-    // TODO tune these values to the correct heights of where the encoder says
-    // creates the different locations for the arm
-    public enum ArmPositions {
-      ARMDOWN(0, 0),
-      ARMLOW(1, 1),
-      ARMMEDIUM(2,2),
-      ARMHIGH(3, 3);
-
-        private final double pivotPosition;
-        private final double linearActuatorPosition;
-
-        ArmPositions(double pivotPosition, double linearActuatorPosition) {
-          this.pivotPosition = pivotPosition;
-          this.linearActuatorPosition = linearActuatorPosition;
-        }
-    }
-
-    // TODO get id for these
-    public static final int pivotMotorID = 6;
-    public static final int linearActuatorMotorID = 7;
-    public static final int manipulatorMotorID = 8;
-  }
-
-
-
-
 }

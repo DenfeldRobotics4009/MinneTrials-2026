@@ -1,14 +1,16 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
-import frc.robot.Constants.ManipulatorConstants;
-
 public interface ManipulatorIO {
-    public class ManipulatorInputs {
-      public double manipulatorSpeed;
-      public double linearActuatorPosition;
-    }
+  public class ManipulatorInputs {
+    public double linearActuatorPosition;
+    public double pivotPosition;
+  }
 
   public default void updateInputs(ManipulatorInputs manipulatorInputs) {}
 
-  public default void setPosition(ManipulatorConstants.ArmPositions position) {}
+  public void setPosition(ManipulatorConstants.ArmPositions position);
+
+  public void setManipulatorSpeed(double speed);
+
+  public void updatePidLoop();
 }
