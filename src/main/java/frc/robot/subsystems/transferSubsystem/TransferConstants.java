@@ -15,7 +15,5 @@ public class TransferConstants {
     
     }
 
-    public static final double intakeSpeed = .75;
-
 
 }

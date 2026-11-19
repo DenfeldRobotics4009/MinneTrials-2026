@@ -2,7 +2,6 @@ package frc.robot.subsystems.transferSubsystem;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.transferSubsystem.TransferIO.TransferInputs;
-
 import frc.robot.subsystems.transferSubsystem.TransferConstants;
 import frc.robot.subsystems.transferSubsystem.TransferConstants.FlipperPosition;
 
@@ -28,5 +27,7 @@ public class TransferSubsystem extends SubsystemBase {
     public boolean atDesiredPosition() {
         return flipperPositionLast ==  desiredFlipperPosition;
     }
+
+
 
 }
