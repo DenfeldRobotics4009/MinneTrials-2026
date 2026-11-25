@@ -8,14 +8,14 @@ public class TransferSubsystem extends SubsystemBase {
   private final TransferIO io;
   private final TransferInputs inputs;
   private FlipperPosition desiredFlipperPosition;
-  private FlipperPosition flipperPositionLast;
+  private static FlipperPosition flipperPositionLast;
 
   public TransferSubsystem(TransferIO io) {
     this.io = io;
     this.inputs = new TransferInputs();
   }
 
-  public FlipperPosition getFlipperPositionLast() {
+  public static FlipperPosition getFlipperPositionLast() {
     return flipperPositionLast;
   }
 
@@ -23,14 +23,13 @@ public class TransferSubsystem extends SubsystemBase {
     this.desiredFlipperPosition = flipperPosition;
   }
 
-  public boolean atDesiredPosition() {
-    return flipperPositionLast == desiredFlipperPosition;
+  public void setServoSpeed(double speed) {
+    io.setServoSpeed(speed);
   }
 
   @Override
   public void periodic() {
     io.updateInputs(inputs);
-    
+    io.updateFlipperPosition(desiredFlipperPosition);
   }
-  
 }

@@ -1,10 +1,9 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
-import frc.robot.util.MathUtil;
-
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO.ManipulatorInputs;
+import frc.robot.util.MathUtil;
 
 public class ManipulatorSubsystem extends SubsystemBase {
   private final ManipulatorIO io;
@@ -54,8 +53,11 @@ public class ManipulatorSubsystem extends SubsystemBase {
         // Happens when LA is fully retracted, pivot goes to location
         goToDesiredPivotPos();
         retractLinearActuator();
-        if (MathUtil.roundToNearestIncrement(inputs.pivotPosition, ManipulatorConstants.correctPivotPosPadding) == armPositionDesired.pivotPosition) {
-          // sets last arm position to the desired arm position when pivot gets close enough to correct location
+        if (MathUtil.roundToNearestIncrement(
+                inputs.pivotPosition, ManipulatorConstants.correctPivotPosPadding)
+            == armPositionDesired.pivotPosition) {
+          // sets last arm position to the desired arm position when pivot gets close enough to
+          // correct location
           armPositionLast = armPositionDesired;
         }
       } else {
