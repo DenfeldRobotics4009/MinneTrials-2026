@@ -26,4 +26,11 @@ public class TransferSubsystem extends SubsystemBase {
   public boolean atDesiredPosition() {
     return flipperPositionLast == desiredFlipperPosition;
   }
+
+  @Override
+  public void periodic() {
+    io.updateInputs(inputs);
+    
+  }
+  
 }

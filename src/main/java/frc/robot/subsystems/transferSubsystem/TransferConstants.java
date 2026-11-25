@@ -5,6 +5,7 @@ public class TransferConstants {
   public static final int transferMotorID = 5;
 
   public enum FlipperPosition {
+    //TODO tune these
     FlipUp(0),
     FlipDown(1);
     private final double flipperPosition;

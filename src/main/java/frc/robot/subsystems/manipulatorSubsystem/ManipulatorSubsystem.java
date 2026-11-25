@@ -1,5 +1,7 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
+import frc.robot.util.MathUtil;
+
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO.ManipulatorInputs;
@@ -27,15 +29,21 @@ public class ManipulatorSubsystem extends SubsystemBase {
     return armPositionLast == armPositionDesired;
   }
 
-  private void goToLastPivotPosition() {}
+  private void goToLastPivotPosition() {
+    // go to pivot position in armPositionDesired.pivotPosition
+  }
 
   private void goToDesiredLinearActuatorPos() {
     // MOTOR SPEED: OUT = NEGATIVE, IN = POSITIVE
   }
 
-  private void retractLinearActuator() {}
+  private void retractLinearActuator() {
+    // Go to position 0
+  }
 
-  private void goToDesiredPivotPos() {}
+  private void goToDesiredPivotPos() {
+    // go to pivot position in armPositionDesired.pivotPosition
+  }
 
   @Override
   public void periodic() {
@@ -43,13 +51,20 @@ public class ManipulatorSubsystem extends SubsystemBase {
 
     if (!atDesiredPosition()) {
       if (inputs.linearActuatorPosition == 0) {
+        // Happens when LA is fully retracted, pivot goes to location
         goToDesiredPivotPos();
-        // TODO if at target update last position
+        retractLinearActuator();
+        if (MathUtil.roundToNearestIncrement(inputs.pivotPosition, ManipulatorConstants.correctPivotPosPadding) == armPositionDesired.pivotPosition) {
+          // sets last arm position to the desired arm position when pivot gets close enough to correct location
+          armPositionLast = armPositionDesired;
+        }
       } else {
+        // Retracts LA so it can move the pivot while holding pivot position
         retractLinearActuator();
         goToLastPivotPosition();
       }
     } else {
+      // when at desired position it extends/holds LA while holding pivot position
       goToDesiredLinearActuatorPos();
       goToLastPivotPosition();
     }
