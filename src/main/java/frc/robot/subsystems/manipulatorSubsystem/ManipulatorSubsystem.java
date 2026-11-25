@@ -28,20 +28,24 @@ public class ManipulatorSubsystem extends SubsystemBase {
     return armPositionLast == armPositionDesired;
   }
 
+  public void setManipulatorSpeed(double speed) {
+    io.setManipulatorSpeed(speed);
+  }
+
   private void goToLastPivotPosition() {
-    // go to pivot position in armPositionDesired.pivotPosition
+    io.updatePivotPidLoop(armPositionLast.pivotPosition);
   }
 
   private void goToDesiredLinearActuatorPos() {
-    // MOTOR SPEED: OUT = NEGATIVE, IN = POSITIVE
+    io.updateActuatorPidLoop(armPositionDesired.linearActuatorPosition);
   }
 
   private void retractLinearActuator() {
-    // Go to position 0
+    io.updateActuatorPidLoop(0);
   }
 
   private void goToDesiredPivotPos() {
-    // go to pivot position in armPositionDesired.pivotPosition
+    io.updatePivotPidLoop(armPositionDesired.pivotPosition);
   }
 
   @Override

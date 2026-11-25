@@ -1,7 +1,5 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
-import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
-
 public class ManipulatorIOSim implements ManipulatorIO {
 
   @Override
@@ -11,14 +9,14 @@ public class ManipulatorIOSim implements ManipulatorIO {
   }
 
   @Override
-  public void setPosition(ArmPositions position) {
+  public void updatePivotPidLoop(double pivotPosition) {
     // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'setPosition'");
+    throw new UnsupportedOperationException("Unimplemented method 'updatePivotPidLoop'");
   }
 
   @Override
-  public void updatePidLoop() {
+  public void updateActuatorPidLoop(double actuatorPosition) {
     // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'updatePidLoop'");
+    throw new UnsupportedOperationException("Unimplemented method 'updateActuatorPidLoop'");
   }
 }

@@ -8,9 +8,9 @@ public interface ManipulatorIO {
 
   public default void updateInputs(ManipulatorInputs manipulatorInputs) {}
 
-  public void setPosition(ManipulatorConstants.ArmPositions position);
-
   public void setManipulatorSpeed(double speed);
 
-  public void updatePidLoop();
+  public void updatePivotPidLoop(double pivotPosition);
+
+  public void updateActuatorPidLoop(double actuatorPosition);
 }
