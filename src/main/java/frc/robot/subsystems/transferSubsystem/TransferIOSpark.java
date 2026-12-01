@@ -1,6 +1,5 @@
 package frc.robot.subsystems.transferSubsystem;
 
-import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.FeedbackSensor;
@@ -16,7 +15,6 @@ import frc.robot.subsystems.transferSubsystem.TransferConstants.FlipperPosition;
 public class TransferIOSpark implements TransferIO {
   private final SparkMax transferMotor =
       new SparkMax(TransferConstants.transferMotorID, MotorType.kBrushless);
-  private final AbsoluteEncoder flipperEncoder = transferMotor.getAbsoluteEncoder();
   private final Servo gearboxServo = new Servo(TransferConstants.gearboxServoID);
 
   private final SparkClosedLoopController transferMotorController =
@@ -33,9 +31,9 @@ public class TransferIOSpark implements TransferIO {
     transferMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
   }
 
+  @Override
   public void setIntakeSpeed(double speed) {
-    transferMotor.set(
-        speed * ((TransferSubsystem.getFlipperPositionLast() == FlipperPosition.FlipUp) ? 0 : 1));
+    transferMotor.set(speed);
   }
 
   @Override

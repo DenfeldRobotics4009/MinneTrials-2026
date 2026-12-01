@@ -10,4 +10,6 @@ public interface TransferIO {
   public void updateFlipperPosition(FlipperPosition flipperPosition);
 
   public void setServoSpeed(double speed);
+
+  public void setIntakeSpeed(double speed);
 }

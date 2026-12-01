@@ -15,4 +15,10 @@ public class TransferIOSim implements TransferIO {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'updateFlipperPosition'");
   }
+
+  @Override
+  public void setIntakeSpeed(double speed) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'setIntakeSpeed'");
+  }
 }

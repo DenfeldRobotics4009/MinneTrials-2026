@@ -20,6 +20,13 @@ import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveIOSpark;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIONavX;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
+import frc.robot.subsystems.transferSubsystem.TransferIOSim;
+import frc.robot.subsystems.transferSubsystem.TransferIOSpark;
+import frc.robot.subsystems.transferSubsystem.TransferSubsystem;
+
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -31,9 +38,12 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class RobotContainer {
   // Subsystems
   private final Drive drive;
+  private final TransferSubsystem transferSubsystem;
+  private final ManipulatorSubsystem manipulatorSubsystem;
 
-  // Controller
-  private final CommandXboxController controller = new CommandXboxController(0);
+  // Controllers
+  private final CommandXboxController controllerOperator = new CommandXboxController(1);
+  private final CommandXboxController controllerDrive = new CommandXboxController(0);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -44,16 +54,22 @@ public class RobotContainer {
       case REAL:
         // Real robot, instantiate hardware IO implementations
         drive = new Drive(new DriveIOSpark(), new GyroIONavX());
+        transferSubsystem = new TransferSubsystem(new TransferIOSpark());
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSpark());
         break;
 
       case SIM:
         // Sim robot, instantiate physics sim IO implementations
         drive = new Drive(new DriveIOSim(), new GyroIO() {});
+        transferSubsystem = new TransferSubsystem(new TransferIOSim());
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSim());
         break;
 
       default:
         // Replayed robot, disable IO implementations
         drive = new Drive(new DriveIO() {}, new GyroIO() {});
+        transferSubsystem = new TransferSubsystem(new TransferIOSim());
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSim());
         break;
     }
 
@@ -88,7 +104,18 @@ public class RobotContainer {
     // Default command, normal arcade drive
     drive.setDefaultCommand(
         DriveCommands.arcadeDrive(
-            drive, () -> -controller.getLeftY(), () -> -controller.getRightX()));
+            drive, () -> -controllerDrive.getLeftY(), () -> -controllerDrive.getRightX()));
+
+    // Intake
+    controllerDrive.leftTrigger(0.1).onTrue(transferSubsystem.startIntakeCommand());
+    controllerDrive.leftTrigger(0.1).onFalse(transferSubsystem.stopIntakeCommand());
+
+    // Outtake
+    controllerOperator.pov(0).onTrue(transferSubsystem.startOutakeCommand());
+    controllerOperator.pov(0).onFalse(transferSubsystem.stopOutakeCommand());
+
+    // Toggle the transfer flipper
+    controllerOperator.a().onTrue(transferSubsystem.toggleFlipper());
   }
 
   /**

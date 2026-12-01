@@ -17,7 +17,19 @@ public class TransferConstants {
     }
   }
 
+  public enum IntakeState {
+    INTAKE,
+    OUTAKE,
+    DOWN,
+    UP;
+  }
+
   public static final double flipperPidP = 1;
   public static final double flipperPidI = 1;
   public static final double flipperPidD = 1;
+
+  // TODO tune these
+  public static final double intakeSpeed = 1;
+
+  public static final double servoSpeed = 1;
 }
