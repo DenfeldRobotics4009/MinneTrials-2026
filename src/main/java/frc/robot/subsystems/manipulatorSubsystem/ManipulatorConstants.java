@@ -30,6 +30,7 @@ public class ManipulatorConstants {
   public static final double pivotPidP = 1;
   public static final double pivotPidI = 1;
   public static final double pivotPidD = 1;
+  public static final double pivotFeedForwardKCos = 1;
 
   // TODO TUNE THIS
   public static final double correctPivotPosPadding = 1;

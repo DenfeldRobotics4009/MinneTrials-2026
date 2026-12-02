@@ -1,5 +1,6 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO.ManipulatorInputs;
@@ -16,9 +17,6 @@ public class ManipulatorSubsystem extends SubsystemBase {
     this.inputs = new ManipulatorInputs();
   }
 
-  public void setArmPosition(ArmPositions armPosition) {
-    this.armPositionDesired = armPosition;
-  }
 
   public ArmPositions getArmPositionLast() {
     return armPositionLast;
@@ -48,6 +46,11 @@ public class ManipulatorSubsystem extends SubsystemBase {
     io.updatePivotPidLoop(armPositionDesired.pivotPosition);
   }
 
+  public Command settarget(ArmPositions newArmPositions){
+    return this.runOnce(()->{
+      armPositionDesired = newArmPositions;
+    });
+  }
   @Override
   public void periodic() {
     io.updateInputs(inputs);
