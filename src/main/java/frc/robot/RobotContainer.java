@@ -116,6 +116,12 @@ public class RobotContainer {
 
     // Toggle the transfer flipper
     controllerOperator.a().onTrue(transferSubsystem.toggleFlipper());
+
+    // Set the Arm position
+
+    //set manipulator motor speed
+    controllerOperator.leftTrigger(0.1).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
+    controllerOperator.rightTrigger(0.1).whileTrue(manipulatorSubsystem.outtakeManipulatorCommand());
   }
 
   /**

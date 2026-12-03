@@ -23,6 +23,9 @@ public class ManipulatorConstants {
   public static final int linearActuatorMotorID = 7;
   public static final int manipulatorMotorID = 8;
 
+  // TODO tune to slime out owen
+  public static final double manipulatorMotorSpeed = 0.4009;
+
   // TODO TUNE THESE
   public static final double actuatorPidP = 1;
   public static final double actuatorPidI = 1;
@@ -31,6 +34,7 @@ public class ManipulatorConstants {
   public static final double pivotPidI = 1;
   public static final double pivotPidD = 1;
   public static final double pivotFeedForwardKCos = 1;
+  public static final double pivotFeedForwardKCosRatio = 1;
 
   // TODO TUNE THIS
   public static final double correctPivotPosPadding = 1;

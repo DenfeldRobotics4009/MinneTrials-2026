@@ -17,6 +17,31 @@ public class ManipulatorSubsystem extends SubsystemBase {
     this.inputs = new ManipulatorInputs();
   }
 
+  public Command settarget(ArmPositions newArmPositions){
+    return this.runOnce(()->{
+      armPositionDesired = newArmPositions;
+    });
+  }
+
+  public Command intakeManipulatorCommand() {
+    return this.startEnd(()->{
+      io.setManipulatorSpeed(ManipulatorConstants.manipulatorMotorSpeed);
+    },
+    ()->{
+      io.setManipulatorSpeed(0);
+    }
+    );
+  }
+
+  public Command outtakeManipulatorCommand() {
+    return this.startEnd(()->{
+      io.setManipulatorSpeed(-ManipulatorConstants.manipulatorMotorSpeed);
+    },
+    ()->{
+      io.setManipulatorSpeed(0);
+    }
+    );
+  }
 
   public ArmPositions getArmPositionLast() {
     return armPositionLast;
@@ -46,11 +71,6 @@ public class ManipulatorSubsystem extends SubsystemBase {
     io.updatePivotPidLoop(armPositionDesired.pivotPosition);
   }
 
-  public Command settarget(ArmPositions newArmPositions){
-    return this.runOnce(()->{
-      armPositionDesired = newArmPositions;
-    });
-  }
   @Override
   public void periodic() {
     io.updateInputs(inputs);

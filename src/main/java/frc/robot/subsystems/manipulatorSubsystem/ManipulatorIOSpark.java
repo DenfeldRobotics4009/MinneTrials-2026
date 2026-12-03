@@ -36,7 +36,10 @@ public class ManipulatorIOSpark implements ManipulatorIO {
         ManipulatorConstants.pivotPidP,
         ManipulatorConstants.pivotPidI,
         ManipulatorConstants.pivotPidD)
-        .feedForward.kCos(ManipulatorConstants.pivotFeedForwardKCos);
+        .feedForward
+          .kCos(ManipulatorConstants.pivotFeedForwardKCos)
+          .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
+
     pivotMotor.configure(
         pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
