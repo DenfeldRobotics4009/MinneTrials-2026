@@ -23,6 +23,7 @@ import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.transferSubsystem.TransferIOSim;
 import frc.robot.subsystems.transferSubsystem.TransferIOSpark;
 import frc.robot.subsystems.transferSubsystem.TransferSubsystem;
@@ -118,6 +119,10 @@ public class RobotContainer {
     controllerOperator.a().onTrue(transferSubsystem.toggleFlipper());
 
     // Set the Arm position
+    controllerOperator.a().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWN));
+    controllerOperator.b().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMMEDIUM));
+    controllerOperator.x().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMLOW));
+    controllerOperator.y().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMHIGH));
 
     //set manipulator motor speed
     controllerOperator.leftTrigger(0.1).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
