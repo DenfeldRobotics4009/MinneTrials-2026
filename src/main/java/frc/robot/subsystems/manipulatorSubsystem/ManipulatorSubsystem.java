@@ -9,38 +9,39 @@ import frc.robot.util.MathUtil;
 public class ManipulatorSubsystem extends SubsystemBase {
   private final ManipulatorIO io;
   private final ManipulatorInputs inputs;
-  private ArmPositions armPositionDesired;
-  private ArmPositions armPositionLast;
+  private ArmPositions armPositionDesired = ArmPositions.ARMDOWN;
+  private ArmPositions armPositionLast = ArmPositions.ARMDOWN;
 
   public ManipulatorSubsystem(ManipulatorIO io) {
     this.io = io;
     this.inputs = new ManipulatorInputs();
   }
 
-  public Command settarget(ArmPositions newArmPositions){
-    return this.runOnce(()->{
-      armPositionDesired = newArmPositions;
-    });
+  public Command settarget(ArmPositions newArmPositions) {
+    return this.runOnce(
+        () -> {
+          armPositionDesired = newArmPositions;
+        });
   }
 
   public Command intakeManipulatorCommand() {
-    return this.startEnd(()->{
-      io.setManipulatorSpeed(ManipulatorConstants.manipulatorMotorSpeed);
-    },
-    ()->{
-      io.setManipulatorSpeed(0);
-    }
-    );
+    return this.startEnd(
+        () -> {
+          io.setManipulatorSpeed(ManipulatorConstants.manipulatorMotorSpeed);
+        },
+        () -> {
+          io.setManipulatorSpeed(0);
+        });
   }
 
   public Command outtakeManipulatorCommand() {
-    return this.startEnd(()->{
-      io.setManipulatorSpeed(-ManipulatorConstants.manipulatorMotorSpeed);
-    },
-    ()->{
-      io.setManipulatorSpeed(0);
-    }
-    );
+    return this.startEnd(
+        () -> {
+          io.setManipulatorSpeed(-ManipulatorConstants.manipulatorMotorSpeed);
+        },
+        () -> {
+          io.setManipulatorSpeed(0);
+        });
   }
 
   public ArmPositions getArmPositionLast() {

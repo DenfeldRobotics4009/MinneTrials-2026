@@ -10,9 +10,8 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkSim;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-
-import edu.wpi.first.math.system.plant.DCMotor;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import edu.wpi.first.math.system.plant.DCMotor;
 
 public class ManipulatorIOSim implements ManipulatorIO {
   private final SparkMax pivotMotor =
@@ -23,11 +22,13 @@ public class ManipulatorIOSim implements ManipulatorIO {
       new SparkMax(ManipulatorConstants.manipulatorMotorID, MotorType.kBrushless);
 
   private final SparkSim pivotMotorSim = new SparkSim(pivotMotor, DCMotor.getNEO(1));
-  private final SparkSim linearActuatorMotorSim = new SparkSim(linearActuatorMotor, DCMotor.getNeo550(1));
+  private final SparkSim linearActuatorMotorSim =
+      new SparkSim(linearActuatorMotor, DCMotor.getNeo550(1));
   private final SparkSim manipulatorMotorSim = new SparkSim(manipulatorMotor, DCMotor.getNeo550(1));
 
   private final SparkAbsoluteEncoderSim pivotEncoderSim = pivotMotorSim.getAbsoluteEncoderSim();
-  private final SparkAbsoluteEncoderSim linearActuatorEncoderSim = linearActuatorMotorSim.getAbsoluteEncoderSim();
+  private final SparkAbsoluteEncoderSim linearActuatorEncoderSim =
+      linearActuatorMotorSim.getAbsoluteEncoderSim();
 
   private final SparkClosedLoopController pivotMotorController =
       pivotMotor.getClosedLoopController();

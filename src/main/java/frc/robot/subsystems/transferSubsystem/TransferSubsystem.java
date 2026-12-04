@@ -10,65 +10,62 @@ public class TransferSubsystem extends SubsystemBase {
   private final TransferIO io;
   private final TransferInputs inputs;
   public IntakeState intakeState = IntakeState.DOWN;
-  
-    public TransferSubsystem(TransferIO io) {
-      this.io = io;
-      this.inputs = new TransferInputs();
-    }
-  
-    public Command startIntakeCommand() {
-      return this.runOnce(
+
+  public TransferSubsystem(TransferIO io) {
+    this.io = io;
+    this.inputs = new TransferInputs();
+  }
+
+  public Command startIntakeCommand() {
+    return this.runOnce(
         () -> {
           if (intakeState == IntakeState.DOWN || intakeState == IntakeState.OUTAKE) {
             intakeState = IntakeState.INTAKE;
             io.setIntakeSpeed(TransferConstants.intakeSpeed);
           }
-        }
-      );
-    }
+        });
+  }
 
-    public Command stopIntakeCommand() {
-      return this.runOnce(
+  public Command stopIntakeCommand() {
+    return this.runOnce(
         () -> {
-          if (intakeState != IntakeState.INTAKE)  return;
+          if (intakeState != IntakeState.INTAKE) return;
 
-            intakeState = IntakeState.DOWN;
-            io.setIntakeSpeed(0);
-        }
-      );
-    }
+          intakeState = IntakeState.DOWN;
+          io.setIntakeSpeed(0);
+        });
+  }
 
-    public Command startOutakeCommand() {
-      return this.runOnce(
+  public Command startOutakeCommand() {
+    return this.runOnce(
         () -> {
           if (intakeState == IntakeState.DOWN || intakeState == IntakeState.INTAKE) {
             intakeState = IntakeState.OUTAKE;
             io.setIntakeSpeed(-TransferConstants.intakeSpeed);
           }
-        }
-      );
-    }
+        });
+  }
 
-    public Command stopOutakeCommand() {
-      return this.runOnce(
+  public Command stopOutakeCommand() {
+    return this.runOnce(
         () -> {
           if (intakeState != IntakeState.OUTAKE) return;
 
           intakeState = IntakeState.DOWN;
           io.setIntakeSpeed(0);
-        }
-      );
-    }
+        });
+  }
 
-    public Command toggleFlipper() {
-      return this.runOnce(() -> {
-        if (intakeState == IntakeState.DOWN) {
-          intakeState = IntakeState.UP;
-        } else if (intakeState == IntakeState.UP) {
-          intakeState = IntakeState.DOWN;
-        }
-      });
-    }
+  public Command toggleFlipper() {
+    return this.runOnce(
+        () -> {
+          if (intakeState == IntakeState.DOWN) {
+            intakeState = IntakeState.UP;
+          } else if (intakeState == IntakeState.UP) {
+            intakeState = IntakeState.DOWN;
+          }
+        });
+  }
 
   @Override
   public void periodic() {

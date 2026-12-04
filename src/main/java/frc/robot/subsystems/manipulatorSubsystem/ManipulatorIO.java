@@ -8,9 +8,9 @@ public interface ManipulatorIO {
 
   public default void updateInputs(ManipulatorInputs manipulatorInputs) {}
 
-  public default void setManipulatorSpeed(double speed){}
+  public default void setManipulatorSpeed(double speed) {}
 
-  public default void updatePivotPidLoop(double pivotPosition){}
+  public default void updatePivotPidLoop(double pivotPosition) {}
 
-  public default void updateActuatorPidLoop(double actuatorPosition){}
+  public default void updateActuatorPidLoop(double actuatorPosition) {}
 }

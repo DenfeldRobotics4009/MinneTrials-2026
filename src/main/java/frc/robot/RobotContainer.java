@@ -20,14 +20,15 @@ import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveIOSpark;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
-import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
+import frc.robot.subsystems.transferSubsystem.TransferIO;
 import frc.robot.subsystems.transferSubsystem.TransferIOSim;
 import frc.robot.subsystems.transferSubsystem.TransferIOSpark;
 import frc.robot.subsystems.transferSubsystem.TransferSubsystem;
-
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -62,8 +63,8 @@ public class RobotContainer {
       case SIM:
         // Sim robot, instantiate physics sim IO implementations
         drive = new Drive(new DriveIOSim(), new GyroIO() {});
-        transferSubsystem = new TransferSubsystem(new TransferIOSim());
-        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSim());
+        transferSubsystem = new TransferSubsystem(new TransferIO() {});
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIO() {});
         break;
 
       default:
@@ -124,9 +125,11 @@ public class RobotContainer {
     controllerOperator.x().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMLOW));
     controllerOperator.y().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMHIGH));
 
-    //set manipulator motor speed
+    // set manipulator motor speed
     controllerOperator.leftTrigger(0.1).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
-    controllerOperator.rightTrigger(0.1).whileTrue(manipulatorSubsystem.outtakeManipulatorCommand());
+    controllerOperator
+        .rightTrigger(0.1)
+        .whileTrue(manipulatorSubsystem.outtakeManipulatorCommand());
   }
 
   /**

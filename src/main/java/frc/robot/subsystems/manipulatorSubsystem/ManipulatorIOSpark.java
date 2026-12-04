@@ -18,7 +18,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
       new SparkMax(ManipulatorConstants.linearActuatorMotorID, MotorType.kBrushless);
   private final SparkMax manipulatorMotor =
       new SparkMax(ManipulatorConstants.manipulatorMotorID, MotorType.kBrushless);
-      
+
   private final AbsoluteEncoder pivotEncoder = pivotMotor.getAbsoluteEncoder();
   private final AbsoluteEncoder linearActuatorEncoder = linearActuatorMotor.getAbsoluteEncoder();
 
@@ -32,13 +32,15 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     pivotConfig.idleMode(IdleMode.kBrake);
     pivotConfig.closedLoop.feedbackSensor(
         FeedbackSensor.kAbsoluteEncoder, pivotMotor.getDeviceId());
-    pivotConfig.closedLoop.pid(
-        ManipulatorConstants.pivotPidP,
-        ManipulatorConstants.pivotPidI,
-        ManipulatorConstants.pivotPidD)
+    pivotConfig
+        .closedLoop
+        .pid(
+            ManipulatorConstants.pivotPidP,
+            ManipulatorConstants.pivotPidI,
+            ManipulatorConstants.pivotPidD)
         .feedForward
-          .kCos(ManipulatorConstants.pivotFeedForwardKCos)
-          .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
+        .kCos(ManipulatorConstants.pivotFeedForwardKCos)
+        .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
 
     pivotMotor.configure(
         pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
