@@ -3,13 +3,13 @@ package frc.robot.subsystems.transferSubsystem;
 public class TransferConstants {
 
   // TODO find these
-  public static final int transferMotorID = 5;
+  public static final int transferMotorID = 9;
   public static final int gearboxServoID = 9;
 
   public enum FlipperPosition {
     // TODO tune these
-    FlipUp(0),
-    FlipDown(1);
+    FlipUp(0.246),
+    FlipDown(0);
     public final double flipperPosition;
 
     FlipperPosition(double flipperPosition) {

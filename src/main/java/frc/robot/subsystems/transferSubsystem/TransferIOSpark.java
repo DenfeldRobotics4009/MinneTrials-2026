@@ -28,6 +28,7 @@ public class TransferIOSpark implements TransferIO {
         TransferConstants.flipperPidP,
         TransferConstants.flipperPidI,
         TransferConstants.flipperPidD);
+    config.inverted(true);
     transferMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
   }
 
