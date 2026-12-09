@@ -19,7 +19,7 @@ public class TransferSubsystem extends SubsystemBase {
   public Command startIntakeCommand() {
     return this.runOnce(
         () -> {
-          if (intakeState == IntakeState.DOWN || intakeState == IntakeState.OUTAKE) {
+          if (intakeState == IntakeState.STOP || intakeState == IntakeState.OUTAKE) {
             intakeState = IntakeState.INTAKE;
             io.setIntakeSpeed(TransferConstants.intakeSpeed);
           }
@@ -31,7 +31,7 @@ public class TransferSubsystem extends SubsystemBase {
         () -> {
           if (intakeState != IntakeState.INTAKE) return;
 
-          intakeState = IntakeState.DOWN;
+          intakeState = IntakeState.STOP;
           io.setIntakeSpeed(0);
         });
   }
@@ -39,7 +39,7 @@ public class TransferSubsystem extends SubsystemBase {
   public Command startOutakeCommand() {
     return this.runOnce(
         () -> {
-          if (intakeState == IntakeState.DOWN || intakeState == IntakeState.INTAKE) {
+          if (intakeState == IntakeState.STOP || intakeState == IntakeState.INTAKE) {
             intakeState = IntakeState.OUTAKE;
             io.setIntakeSpeed(-TransferConstants.intakeSpeed);
           }
@@ -51,7 +51,7 @@ public class TransferSubsystem extends SubsystemBase {
         () -> {
           if (intakeState != IntakeState.OUTAKE) return;
 
-          intakeState = IntakeState.DOWN;
+          intakeState = IntakeState.STOP;
           io.setIntakeSpeed(0);
         });
   }
@@ -59,7 +59,7 @@ public class TransferSubsystem extends SubsystemBase {
   public Command toggleFlipper() {
     return this.runOnce(
         () -> {
-          if (intakeState == IntakeState.DOWN) {
+          if (intakeState == IntakeState.STOP) {
             intakeState = IntakeState.UP;
           } else if (intakeState == IntakeState.UP) {
             intakeState = IntakeState.DOWN;
@@ -67,9 +67,27 @@ public class TransferSubsystem extends SubsystemBase {
         });
   }
 
+  public Command runServoTest(double startSpeed) {
+    return this.runOnce(
+        () -> {
+          io.setServoSpeed(startSpeed);
+        });
+  }
+
+  public Command endServoTest(double endSpeed) {
+    return this.runOnce(
+        () -> {
+          io.setServoSpeed(endSpeed);
+        });
+  }
+
   @Override
   public void periodic() {
     io.updateInputs(inputs);
+    if (io.getFlipperEncoder() > TransferConstants.flipperDownLow
+        && io.getFlipperEncoder() < TransferConstants.flipperDownHigh) {
+      intakeState = TransferConstants.IntakeState.STOP;
+    }
     switch (intakeState) {
       case UP:
         io.setServoSpeed(-TransferConstants.servoSpeed);
@@ -85,6 +103,9 @@ public class TransferSubsystem extends SubsystemBase {
       case OUTAKE:
         io.setServoSpeed(TransferConstants.servoSpeed);
         break;
+      case STOP:
+        io.setIntakeSpeed(0);
+        io.setServoSpeed(0);
     }
   }
 }

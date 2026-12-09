@@ -1,7 +1,5 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
-import java.io.ObjectInputFilter.Config;
-
 import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
@@ -44,7 +42,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
         .kS(ManipulatorConstants.pivotFeedForwardKS)
         .kCos(ManipulatorConstants.pivotFeedForwardKCos)
         .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
-        
+
     pivotMotor.configure(
         pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
@@ -54,9 +52,12 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     lAConfig.closedLoop.pid(
         ManipulatorConstants.actuatorPidP,
         ManipulatorConstants.actuatorPidI,
-        ManipulatorConstants.actuatorPidD);
+        ManipulatorConstants.actuatorPidD)
+        .feedForward.kS(0.19);
+    lAConfig.inverted(true);
     linearActuatorMotor.configure(
         lAConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    
   }
 
   @Override

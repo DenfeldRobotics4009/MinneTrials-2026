@@ -18,6 +18,7 @@ public class TransferConstants {
   }
 
   public enum IntakeState {
+    STOP,
     INTAKE,
     OUTAKE,
     DOWN,
@@ -30,6 +31,7 @@ public class TransferConstants {
 
   // TODO tune these
   public static final double intakeSpeed = 1;
-
+  public static final double flipperDownLow = 0;
+  public static final double flipperDownHigh = 1;
   public static final double servoSpeed = 1;
 }

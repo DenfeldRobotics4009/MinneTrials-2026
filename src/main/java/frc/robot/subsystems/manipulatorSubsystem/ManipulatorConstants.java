@@ -4,10 +4,10 @@ public class ManipulatorConstants {
   // TODO tune these values to the correct heights of where the encoder says
   // creates the different locations for the arm
   public enum ArmPositions {
-    ARMDOWN(0, 0),//3.5
+    ARMDOWN(0, 0), // 3.5
     ARMLOW(1, 1),
     ARMMEDIUM(2, 2),
-    ARMHIGH(3, 3);//-9.2
+    ARMHIGH(3, 3); // -9.2
 
     public final double pivotPosition;
     public final double linearActuatorPosition;
@@ -17,7 +17,7 @@ public class ManipulatorConstants {
       this.linearActuatorPosition = linearActuatorPosition;
     }
   }
-//0.0078 p for pivot
+  // 0.0078 p for pivot
   // TODO get id for these
   public static final int pivotMotorID = 5;
   public static final int linearActuatorMotorID = 8;
