@@ -2,12 +2,14 @@ package frc.robot.subsystems.manipulatorSubsystem;
 
 import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.LimitSwitchConfig.Behavior;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
@@ -19,8 +21,8 @@ public class ManipulatorIOSpark implements ManipulatorIO {
   private final SparkMax manipulatorMotor =
       new SparkMax(ManipulatorConstants.manipulatorMotorID, MotorType.kBrushless);
 
-  private final AbsoluteEncoder pivotEncoder = pivotMotor.getAbsoluteEncoder();
-  private final AbsoluteEncoder linearActuatorEncoder = linearActuatorMotor.getAbsoluteEncoder();
+  private final RelativeEncoder pivotEncoder = pivotMotor.getAlternateEncoder();
+  private final RelativeEncoder linearActuatorEncoder = linearActuatorMotor.getAlternateEncoder();
 
   private final SparkClosedLoopController pivotMotorController =
       pivotMotor.getClosedLoopController();
@@ -31,7 +33,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     var pivotConfig = new SparkMaxConfig();
     pivotConfig.idleMode(IdleMode.kBrake);
     pivotConfig.closedLoop.feedbackSensor(
-        FeedbackSensor.kAbsoluteEncoder, pivotMotor.getDeviceId());
+        FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
     pivotConfig
         .closedLoop
         .pid(
@@ -48,16 +50,23 @@ public class ManipulatorIOSpark implements ManipulatorIO {
 
     var lAConfig = new SparkMaxConfig();
     lAConfig.idleMode(IdleMode.kBrake);
-    lAConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder, pivotMotor.getDeviceId());
-    lAConfig.closedLoop.pid(
-        ManipulatorConstants.actuatorPidP,
-        ManipulatorConstants.actuatorPidI,
-        ManipulatorConstants.actuatorPidD)
-        .feedForward.kS(0.19);
+    lAConfig.closedLoop.feedbackSensor(
+        FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
+    lAConfig
+        .closedLoop
+        .pid(
+            ManipulatorConstants.actuatorPidP,
+            ManipulatorConstants.actuatorPidI,
+            ManipulatorConstants.actuatorPidD)
+        .feedForward
+        .kS(0.19);
     lAConfig.inverted(true);
+    lAConfig
+        .limitSwitch
+        .forwardLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor)
+        .reverseLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor);
     linearActuatorMotor.configure(
         lAConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-    
   }
 
   @Override
