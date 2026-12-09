@@ -12,4 +12,8 @@ public interface TransferIO {
   public default void setServoSpeed(double speed) {}
 
   public default void setIntakeSpeed(double speed) {}
+
+  public default double getFlipperEncoder() {
+    return 0;
+  }
 }

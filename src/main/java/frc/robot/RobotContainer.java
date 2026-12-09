@@ -23,7 +23,6 @@ import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
-import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
 import frc.robot.subsystems.transferSubsystem.TransferIO;
 import frc.robot.subsystems.transferSubsystem.TransferIOSim;
@@ -57,7 +56,7 @@ public class RobotContainer {
         // Real robot, instantiate hardware IO implementations
         drive = new Drive(new DriveIOSpark(), new GyroIOPigeon2());
         transferSubsystem = new TransferSubsystem(new TransferIOSpark());
-        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSpark());
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIO() {});
         break;
 
       case SIM:
@@ -115,6 +114,9 @@ public class RobotContainer {
     // Outtake
     controllerOperator.pov(0).onTrue(transferSubsystem.startOutakeCommand());
     controllerOperator.pov(0).onFalse(transferSubsystem.stopOutakeCommand());
+
+    controllerOperator.pov(180).onTrue(transferSubsystem.runServoTest(0.8));
+    controllerOperator.pov(180).onFalse(transferSubsystem.endServoTest(0));
 
     // Toggle the transfer flipper
     controllerOperator.a().onTrue(transferSubsystem.toggleFlipper());
