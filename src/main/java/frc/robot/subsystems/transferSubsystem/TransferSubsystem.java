@@ -9,7 +9,7 @@ import frc.robot.subsystems.transferSubsystem.TransferIO.TransferInputs;
 public class TransferSubsystem extends SubsystemBase {
   private final TransferIO io;
   private final TransferInputs inputs;
-  public IntakeState intakeState = IntakeState.DOWN;
+  public IntakeState intakeState = IntakeState.STOP;
 
   public TransferSubsystem(TransferIO io) {
     this.io = io;
@@ -85,27 +85,28 @@ public class TransferSubsystem extends SubsystemBase {
   public void periodic() {
     io.updateInputs(inputs);
     if (io.getFlipperEncoder() > TransferConstants.flipperDownLow
-        && io.getFlipperEncoder() < TransferConstants.flipperDownHigh) {
+        && io.getFlipperEncoder() < TransferConstants.flipperDownHigh
+        && intakeState == IntakeState.DOWN) {
       intakeState = TransferConstants.IntakeState.STOP;
     }
     switch (intakeState) {
       case UP:
-        io.setServoSpeed(-TransferConstants.servoSpeed);
+        io.setServoSpeed(TransferConstants.servoSpeedBackward);
         io.updateFlipperPosition(FlipperPosition.FlipUp);
         break;
       case DOWN:
-        io.setServoSpeed(-TransferConstants.servoSpeed);
+        io.setServoSpeed(TransferConstants.servoSpeedBackward);
         io.updateFlipperPosition(FlipperPosition.FlipDown);
         break;
       case INTAKE:
-        io.setServoSpeed(TransferConstants.servoSpeed);
+        io.setServoSpeed(TransferConstants.servoSpeedForeward);
         break;
       case OUTAKE:
-        io.setServoSpeed(TransferConstants.servoSpeed);
+        io.setServoSpeed(TransferConstants.servoSpeedForeward);
         break;
       case STOP:
         io.setIntakeSpeed(0);
-        io.setServoSpeed(0);
+        io.setServoSpeed(0.5);
     }
   }
 }

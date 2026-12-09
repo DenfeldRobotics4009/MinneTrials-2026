@@ -10,82 +10,91 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.LimitSwitchConfig.Behavior;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+
 import com.revrobotics.spark.config.SparkMaxConfig;
 
 public class ManipulatorIOSpark implements ManipulatorIO {
-  private final SparkMax pivotMotor =
-      new SparkMax(ManipulatorConstants.pivotMotorID, MotorType.kBrushless);
-  private final SparkMax linearActuatorMotor =
-      new SparkMax(ManipulatorConstants.linearActuatorMotorID, MotorType.kBrushless);
-  private final SparkMax manipulatorMotor =
-      new SparkMax(ManipulatorConstants.manipulatorMotorID, MotorType.kBrushless);
+    private final SparkMax pivotMotor =
+        new SparkMax(ManipulatorConstants.pivotMotorID, MotorType.kBrushless);
+    private final SparkMax linearActuatorMotor =
+        new SparkMax(ManipulatorConstants.linearActuatorMotorID, MotorType.kBrushless);
+    private final SparkMax manipulatorMotor =
+        new SparkMax(ManipulatorConstants.manipulatorMotorID, MotorType.kBrushless);
 
-  private final RelativeEncoder pivotEncoder = pivotMotor.getAlternateEncoder();
-  private final RelativeEncoder linearActuatorEncoder = linearActuatorMotor.getAlternateEncoder();
+    private final RelativeEncoder pivotEncoder = pivotMotor.getAlternateEncoder();
+    private final RelativeEncoder linearActuatorEncoder = linearActuatorMotor.getAlternateEncoder();
 
-  private final SparkClosedLoopController pivotMotorController =
-      pivotMotor.getClosedLoopController();
-  private final SparkClosedLoopController linearActuatorController =
-      linearActuatorMotor.getClosedLoopController();
+    private final SparkClosedLoopController pivotMotorController =
+        pivotMotor.getClosedLoopController();
+    private final SparkClosedLoopController linearActuatorController =
+        linearActuatorMotor.getClosedLoopController();
+        
+        private final DigitalInput limitSwitch = new DigitalInput(1);
 
-  public ManipulatorIOSpark() {
-    var pivotConfig = new SparkMaxConfig();
-    pivotConfig.idleMode(IdleMode.kBrake);
-    pivotConfig.closedLoop.feedbackSensor(
-        FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
-    pivotConfig
-        .closedLoop
-        .pid(
-            ManipulatorConstants.pivotPidP,
-            ManipulatorConstants.pivotPidI,
-            ManipulatorConstants.pivotPidD)
-        .feedForward
-        .kS(ManipulatorConstants.pivotFeedForwardKS)
-        .kCos(ManipulatorConstants.pivotFeedForwardKCos)
-        .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
+    public ManipulatorIOSpark() {
+        var pivotConfig = new SparkMaxConfig();
+        pivotConfig.idleMode(IdleMode.kBrake);
+        pivotConfig.closedLoop.feedbackSensor(
+            FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
+        pivotConfig
+            .closedLoop
+            .pid(
+                ManipulatorConstants.pivotPidP,
+                ManipulatorConstants.pivotPidI,
+                ManipulatorConstants.pivotPidD)
+            .feedForward
+            .kS(ManipulatorConstants.pivotFeedForwardKS)
+            .kCos(ManipulatorConstants.pivotFeedForwardKCos)
+            .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
 
-    pivotMotor.configure(
-        pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        pivotMotor.configure(
+            pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-    var lAConfig = new SparkMaxConfig();
-    lAConfig.idleMode(IdleMode.kBrake);
-    lAConfig.closedLoop.feedbackSensor(
-        FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
-    lAConfig
-        .closedLoop
-        .pid(
-            ManipulatorConstants.actuatorPidP,
-            ManipulatorConstants.actuatorPidI,
-            ManipulatorConstants.actuatorPidD)
-        .feedForward
-        .kS(0.19);
-    lAConfig.inverted(true);
-    lAConfig
-        .limitSwitch
-        .forwardLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor)
-        .reverseLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor);
-    linearActuatorMotor.configure(
-        lAConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-  }
+        var lAConfig = new SparkMaxConfig();
+        lAConfig.idleMode(IdleMode.kBrake);
+        lAConfig.closedLoop.feedbackSensor(
+            FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
+        lAConfig
+            .closedLoop
+            .pid(
+                ManipulatorConstants.actuatorPidP,
+                ManipulatorConstants.actuatorPidI,
+                ManipulatorConstants.actuatorPidD)
+            .feedForward
+            .kS(0.19);
+        lAConfig.inverted(true);
+        lAConfig
+            .limitSwitch
+            .forwardLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor)
+            .reverseLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor);
+        linearActuatorMotor.configure(
+            lAConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    }
 
-  @Override
-  public void updateInputs(ManipulatorInputs manipulatorInputs) {
-    manipulatorInputs.linearActuatorPosition = linearActuatorEncoder.getPosition();
-    manipulatorInputs.pivotPosition = pivotEncoder.getPosition();
-  }
+    @Override
+    public void updateInputs(ManipulatorInputs manipulatorInputs) {
+        manipulatorInputs.linearActuatorPosition = linearActuatorEncoder.getPosition();
+        manipulatorInputs.pivotPosition = pivotEncoder.getPosition();
 
-  @Override
-  public void setManipulatorSpeed(double speed) {
-    manipulatorMotor.set(speed);
-  }
+        if (limitSwitch.get()) {
+            pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWN.pivotPosition);
+        }
+    }
 
-  @Override
-  public void updatePivotPidLoop(double pivotPosition) {
-    pivotMotorController.setSetpoint(pivotPosition, ControlType.kPosition);
-  }
+    @Override
+    public void setManipulatorSpeed(double speed) {
+        manipulatorMotor.set(speed);
+    }
 
-  @Override
-  public void updateActuatorPidLoop(double actuatorPosition) {
-    linearActuatorController.setSetpoint(actuatorPosition, ControlType.kPosition);
-  }
+    @Override
+    public void updatePivotPidLoop(double pivotPosition) {
+        pivotMotorController.setSetpoint(pivotPosition, ControlType.kPosition);
+    }
+
+    @Override
+    public void updateActuatorPidLoop(double actuatorPosition) {
+        linearActuatorController.setSetpoint(actuatorPosition, ControlType.kPosition);
+    }
 }

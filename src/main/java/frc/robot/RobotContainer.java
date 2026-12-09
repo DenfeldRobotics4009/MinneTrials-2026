@@ -115,11 +115,11 @@ public class RobotContainer {
     controllerOperator.pov(0).onTrue(transferSubsystem.startOutakeCommand());
     controllerOperator.pov(0).onFalse(transferSubsystem.stopOutakeCommand());
 
-    controllerOperator.pov(180).onTrue(transferSubsystem.runServoTest(0.8));
-    controllerOperator.pov(180).onFalse(transferSubsystem.endServoTest(0));
+    // controllerOperator.pov(180).onTrue(transferSubsystem.runServoTest(0.8));
+    // controllerOperator.pov(180).onFalse(transferSubsystem.endServoTest(0.5));
 
     // Toggle the transfer flipper
-    controllerOperator.a().onTrue(transferSubsystem.toggleFlipper());
+    controllerDrive.a().onTrue(transferSubsystem.toggleFlipper());
 
     // Set the Arm position
     controllerOperator.a().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWN));

@@ -16,7 +16,7 @@ import frc.robot.subsystems.transferSubsystem.TransferConstants.FlipperPosition;
 public class TransferIOSpark implements TransferIO {
   private final SparkMax transferMotor =
       new SparkMax(TransferConstants.transferMotorID, MotorType.kBrushless);
-  private final Servo gearboxServo = new Servo(0);
+  private final Servo gearboxServo = new Servo(TransferConstants.gearboxServoID);
   private final AbsoluteEncoder flipperEncoder = transferMotor.getAbsoluteEncoder();
 
   private final SparkClosedLoopController transferMotorController =
@@ -32,7 +32,7 @@ public class TransferIOSpark implements TransferIO {
         TransferConstants.flipperPidD);
     config.inverted(true);
     transferMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-    gearboxServo.set(0);
+    // gearboxServo.set(0);
   }
 
   @Override
