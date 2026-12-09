@@ -10,6 +10,7 @@ package frc.robot;
 import com.pathplanner.lib.auto.AutoBuilder;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -26,7 +27,6 @@ import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
 import frc.robot.subsystems.transferSubsystem.TransferIO;
 import frc.robot.subsystems.transferSubsystem.TransferIOSim;
-import frc.robot.subsystems.transferSubsystem.TransferIOSpark;
 import frc.robot.subsystems.transferSubsystem.TransferSubsystem;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -55,7 +55,7 @@ public class RobotContainer {
       case REAL:
         // Real robot, instantiate hardware IO implementations
         drive = new Drive(new DriveIOSpark(), new GyroIOPigeon2());
-        transferSubsystem = new TransferSubsystem(new TransferIOSpark());
+        transferSubsystem = new TransferSubsystem(new TransferIO() {});
         manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIO() {});
         break;
 
@@ -90,6 +90,8 @@ public class RobotContainer {
         "Drive SysId (Dynamic Forward)", drive.sysIdDynamic(SysIdRoutine.Direction.kForward));
     autoChooser.addOption(
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
+
+    SmartDashboard.putData("Auto Chooser REAL", autoChooser.getSendableChooser());
 
     // Configure the button bindings
     configureButtonBindings();

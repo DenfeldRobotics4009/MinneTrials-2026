@@ -20,6 +20,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import java.util.function.DoubleSupplier;
 
 /**
@@ -32,8 +33,8 @@ public class DriveIOSpark implements DriveIO {
   private final SparkMax rightLeader = new SparkMax(rightLeaderCanId, MotorType.kBrushless);
   private final SparkMax leftFollower = new SparkMax(leftFollowerCanId, MotorType.kBrushless);
   private final SparkMax rightFollower = new SparkMax(rightFollowerCanId, MotorType.kBrushless);
-  private final RelativeEncoder leftEncoder = leftLeader.getEncoder();
-  private final RelativeEncoder rightEncoder = rightLeader.getEncoder();
+  private final RelativeEncoder leftEncoder = leftLeader.getAlternateEncoder();
+  private final RelativeEncoder rightEncoder = rightLeader.getAlternateEncoder();
   private final SparkClosedLoopController leftController = leftLeader.getClosedLoopController();
   private final SparkClosedLoopController rightController = rightLeader.getClosedLoopController();
 
@@ -43,12 +44,12 @@ public class DriveIOSpark implements DriveIO {
     config.idleMode(IdleMode.kBrake).smartCurrentLimit(currentLimit).voltageCompensation(12.0);
     config.closedLoop.pid(realKp, 0.0, realKd);
     config
-        .encoder
-        .positionConversionFactor(2 * Math.PI / motorReduction) // Rotor Rotations -> Wheel Radians
-        .velocityConversionFactor(
-            (2 * Math.PI) / 60.0 / motorReduction) // Rotor RPM -> Wheel Rad/Sec
-        .uvwMeasurementPeriod(10)
-        .uvwAverageDepth(2);
+        .alternateEncoder
+        .positionConversionFactor(2 * Math.PI) // Rotor Rotations -> Wheel Radians
+        .velocityConversionFactor((2 * Math.PI) / 60.0) // Rotor RPM -> Wheel Rad/Sec
+        .measurementPeriod(10)
+        .countsPerRevolution(8192)
+        .averageDepth(2);
 
     // Apply config to leaders
     config.inverted(leftInverted);
@@ -59,12 +60,14 @@ public class DriveIOSpark implements DriveIO {
             leftLeader.configure(
                 config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters));
     config.inverted(rightInverted);
+    config.alternateEncoder.inverted(true);
     tryUntilOk(
         rightLeader,
         5,
         () ->
             rightLeader.configure(
                 config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters));
+    config.alternateEncoder.inverted(false);
 
     // Apply config to followers
     config.inverted(leftInverted).follow(leftLeader);
@@ -106,6 +109,9 @@ public class DriveIOSpark implements DriveIO {
         rightLeader,
         new DoubleSupplier[] {rightLeader::getOutputCurrent, rightLeader::getOutputCurrent},
         (values) -> inputs.rightCurrentAmps = values);
+
+    SmartDashboard.putNumber("Left encoder position", leftEncoder.getPosition());
+    SmartDashboard.putNumber("Right encoder position", rightEncoder.getPosition());
   }
 
   @Override
