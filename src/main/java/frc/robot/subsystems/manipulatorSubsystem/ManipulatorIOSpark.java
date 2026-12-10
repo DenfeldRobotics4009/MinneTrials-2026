@@ -8,7 +8,6 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.LimitSwitchConfig.Behavior;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj.DigitalInput;
@@ -34,10 +33,12 @@ public class ManipulatorIOSpark implements ManipulatorIO {
   public ManipulatorIOSpark() {
     var pivotConfig = new SparkMaxConfig();
     pivotConfig.idleMode(IdleMode.kBrake);
-    pivotConfig.closedLoop.feedbackSensor(
-        FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
+    pivotConfig.inverted(true);
+    // pivotConfig.closedLoop.feedbackSensor(
+    //     FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
     pivotConfig
         .closedLoop
+        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
         .pid(
             ManipulatorConstants.pivotPidP,
             ManipulatorConstants.pivotPidI,
@@ -46,29 +47,47 @@ public class ManipulatorIOSpark implements ManipulatorIO {
         .kS(ManipulatorConstants.pivotFeedForwardKS)
         .kCos(ManipulatorConstants.pivotFeedForwardKCos)
         .kCosRatio(ManipulatorConstants.pivotFeedForwardKCosRatio);
-
+    pivotConfig
+        .closedLoop
+        .maxMotion
+        .cruiseVelocity(ManipulatorConstants.pivotMaxVelocity)
+        .maxAcceleration(ManipulatorConstants.pivotMaxAcceleration)
+        .allowedProfileError(0.1);
+    pivotConfig.alternateEncoder.measurementPeriod(10).countsPerRevolution(8192).averageDepth(2);
     pivotMotor.configure(
         pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     var lAConfig = new SparkMaxConfig();
     lAConfig.idleMode(IdleMode.kBrake);
     lAConfig.closedLoop.feedbackSensor(
-        FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
+        FeedbackSensor.kAlternateOrExternalEncoder, linearActuatorMotor.getDeviceId());
     lAConfig
         .closedLoop
+        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
         .pid(
             ManipulatorConstants.actuatorPidP,
             ManipulatorConstants.actuatorPidI,
             ManipulatorConstants.actuatorPidD)
         .feedForward
         .kS(0.19);
+    lAConfig
+        .closedLoop
+        .maxMotion
+        .cruiseVelocity(ManipulatorConstants.actuatorMaxVelocity)
+        .maxAcceleration(ManipulatorConstants.actuatorMaxAcceleration)
+        .allowedProfileError(0.1);
     lAConfig.inverted(true);
     lAConfig
-        .limitSwitch
-        .forwardLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor)
-        .reverseLimitSwitchTriggerBehavior(Behavior.kKeepMovingMotor);
+        .alternateEncoder
+        .measurementPeriod(10)
+        .countsPerRevolution(8192)
+        .averageDepth(2)
+        .inverted(true);
+
     linearActuatorMotor.configure(
         lAConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+    pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWN.pivotPosition);
   }
 
   @Override
@@ -77,7 +96,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     manipulatorInputs.pivotPosition = pivotEncoder.getPosition();
 
     if (limitSwitch.get()) {
-      pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWN.pivotPosition);
+      //   pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWN.pivotPosition);
     }
   }
 
