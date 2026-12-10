@@ -25,22 +25,21 @@ public class ManipulatorConstants {
   // TODO tune to slime out owen
   public static final double manipulatorMotorSpeed = 0.4009;
 
-  // TODO TUNE THESE
   public static final double actuatorPidP = 0.32;
   public static final double actuatorPidI = 0.001;
   public static final double actuatorPidD = 0.064;
   public static final double actuatorMaxVelocity = 720;
   public static final double actuatorMaxAcceleration = 1440;
 
-  public static final double pivotPidP = 0.04;
+  public static final double pivotPidP = 0.75;
   public static final double pivotPidI = 0;
-  public static final double pivotPidD = 0.00;
-  public static final double pivotMaxVelocity = 360;
-  public static final double pivotMaxAcceleration = 360;
+  public static final double pivotPidD = 0.08;
+  public static final double pivotMaxVelocity = 4000;
+  public static final double pivotMaxAcceleration = 8000;
 
   public static final double pivotFeedForwardKS = 0.15;
-  public static final double pivotFeedForwardKCos = 0.4;
-  public static final double pivotFeedForwardKCosRatio = 0.25;
+  public static final double pivotFeedForwardKCos = 0.25;
+  public static final double pivotFeedForwardKCosRatio = 0.027777;
 
   // TODO TUNE THIS
   public static final double correctPivotPosPadding = 1;

@@ -38,7 +38,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     //     FeedbackSensor.kAlternateOrExternalEncoder, pivotMotor.getDeviceId());
     pivotConfig
         .closedLoop
-        .feedbackSensor(FeedbackSensor.kAlternateOrExternalEncoder)
+        .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
         .pid(
             ManipulatorConstants.pivotPidP,
             ManipulatorConstants.pivotPidI,
@@ -53,7 +53,6 @@ public class ManipulatorIOSpark implements ManipulatorIO {
         .cruiseVelocity(ManipulatorConstants.pivotMaxVelocity)
         .maxAcceleration(ManipulatorConstants.pivotMaxAcceleration)
         .allowedProfileError(0.1);
-    pivotConfig.alternateEncoder.measurementPeriod(10).countsPerRevolution(8192).averageDepth(2);
     pivotMotor.configure(
         pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
