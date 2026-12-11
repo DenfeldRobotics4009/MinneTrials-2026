@@ -4,7 +4,8 @@ public class ManipulatorConstants {
   // TODO tune these values to the correct heights of where the encoder says
   // creates the different locations for the arm
   public enum ArmPositions {
-    ARMDOWN(-1.02, 8),
+    ARMDOWNRETRACTED(-9, 0),
+    ARMDOWN(-9, 8),
     ARMLOW(-.3, 8),
     ARMMEDIUM(0, 8),
     ARMHIGH(.3, 8);
@@ -27,14 +28,14 @@ public class ManipulatorConstants {
 
   public static final double actuatorPidP = 0.32;
   public static final double actuatorPidI = 0.001;
-  public static final double actuatorPidD = 0.064;
-  public static final double actuatorMaxVelocity = 720;
-  public static final double actuatorMaxAcceleration = 1440;
+  public static final double actuatorPidD = 0.07;
+  public static final double actuatorMaxVelocity = 500;
+  public static final double actuatorMaxAcceleration = 1000;
 
   public static final double pivotPidP = 0.75;
   public static final double pivotPidI = 0;
   public static final double pivotPidD = 0.08;
-  public static final double pivotMaxVelocity = 4000;
+  public static final double pivotMaxVelocity = 400;
   public static final double pivotMaxAcceleration = 8000;
 
   public static final double pivotFeedForwardKS = 0.15;

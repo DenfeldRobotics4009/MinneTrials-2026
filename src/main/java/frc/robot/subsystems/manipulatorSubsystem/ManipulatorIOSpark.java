@@ -20,7 +20,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
   private final SparkMax manipulatorMotor =
       new SparkMax(ManipulatorConstants.manipulatorMotorID, MotorType.kBrushless);
 
-  private final RelativeEncoder pivotEncoder = pivotMotor.getAlternateEncoder();
+  private final RelativeEncoder pivotEncoder = pivotMotor.getEncoder();
   private final RelativeEncoder linearActuatorEncoder = linearActuatorMotor.getAlternateEncoder();
 
   private final SparkClosedLoopController pivotMotorController =
@@ -95,7 +95,8 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     manipulatorInputs.pivotPosition = pivotEncoder.getPosition();
 
     if (limitSwitch.get()) {
-      //   pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWN.pivotPosition);
+      //
+      // pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWNRETRACTED.pivotPosition);
     }
   }
 
@@ -106,7 +107,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
 
   @Override
   public void updatePivotPidLoop(double pivotPosition) {
-    pivotMotorController.setSetpoint(pivotPosition, ControlType.kPosition);
+    pivotMotorController.setSetpoint(pivotPosition, ControlType.kMAXMotionPositionControl);
   }
 
   @Override

@@ -1,22 +1,27 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO.ManipulatorInputs;
 import frc.robot.util.MathUtil;
+import pabeles.concurrency.ConcurrencyOps.Reset;
+
+import org.littletonrobotics.junction.AutoLogOutput;
 
 public class ManipulatorSubsystem extends SubsystemBase {
   private final ManipulatorIO io;
   private final ManipulatorInputs inputs;
-  private ArmPositions armPositionDesired = ArmPositions.ARMDOWN;
-  private ArmPositions armPositionLast = ArmPositions.ARMDOWN;
+  private ArmPositions armPositionDesired = ArmPositions.ARMDOWNRETRACTED;
+  private ArmPositions armPositionLast = ArmPositions.ARMDOWNRETRACTED;
 
   public ManipulatorSubsystem(ManipulatorIO io) {
     this.io = io;
     this.inputs = new ManipulatorInputs();
   }
 
+  @AutoLogOutput
   public Command settarget(ArmPositions newArmPositions) {
     return this.runOnce(
         () -> {
@@ -71,7 +76,8 @@ public class ManipulatorSubsystem extends SubsystemBase {
   private void goToDesiredPivotPos() {
     io.updatePivotPidLoop(armPositionDesired.pivotPosition);
   }
-
+  
+  @AutoLogOutput
   @Override
   public void periodic() {
     io.updateInputs(inputs);
@@ -97,6 +103,7 @@ public class ManipulatorSubsystem extends SubsystemBase {
       // when at desired position it extends/holds LA while holding pivot position
       goToDesiredLinearActuatorPos();
       goToLastPivotPosition();
+      
     }
   }
 }

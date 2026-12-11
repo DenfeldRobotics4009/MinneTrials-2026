@@ -28,6 +28,7 @@ import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
 import frc.robot.subsystems.transferSubsystem.TransferIO;
 import frc.robot.subsystems.transferSubsystem.TransferIOSim;
+import frc.robot.subsystems.transferSubsystem.TransferIOSpark;
 import frc.robot.subsystems.transferSubsystem.TransferSubsystem;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -56,7 +57,7 @@ public class RobotContainer {
       case REAL:
         // Real robot, instantiate hardware IO implementations
         drive = new Drive(new DriveIOSpark(), new GyroIOPigeon2());
-        transferSubsystem = new TransferSubsystem(new TransferIO() {});
+        transferSubsystem = new TransferSubsystem(new TransferIOSpark() {});
         manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSpark());
         break;
 
@@ -125,6 +126,9 @@ public class RobotContainer {
     controllerDrive.a().onTrue(transferSubsystem.toggleFlipper());
 
     // Set the Arm position
+    controllerOperator
+        .pov(180)
+        .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWNRETRACTED));
     controllerOperator.a().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWN));
     controllerOperator.b().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMMEDIUM));
     controllerOperator.x().onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMLOW));
