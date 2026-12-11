@@ -6,9 +6,9 @@ public class ManipulatorConstants {
   public enum ArmPositions {
     ARMDOWNRETRACTED(-9, 0),
     ARMDOWN(-9, 8),
-    ARMLOW(-.3, 8),
+    ARMLOW(-3, 8),
     ARMMEDIUM(0, 8),
-    ARMHIGH(.3, 8);
+    ARMHIGH(3, 8);
     public final double pivotPosition;
     public final double linearActuatorPosition;
 

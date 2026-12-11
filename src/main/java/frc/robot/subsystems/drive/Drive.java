@@ -28,15 +28,17 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants;
 import frc.robot.Constants.Mode;
+import frc.robot.subsystems.drive.DriveIO.DriveIOInputs;
+import frc.robot.subsystems.drive.GyroIO.GyroIOInputs;
 import frc.robot.util.LocalADStarAK;
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 
 public class Drive extends SubsystemBase {
   private final DriveIO io;
-  private final DriveIOInputsAutoLogged inputs = new DriveIOInputsAutoLogged();
+  private final DriveIOInputs inputs = new DriveIOInputs();
   private final GyroIO gyroIO;
-  private final GyroIOInputsAutoLogged gyroInputs = new GyroIOInputsAutoLogged();
+  private final GyroIOInputs gyroInputs = new GyroIOInputs();
 
   private final DifferentialDriveKinematics kinematics =
       new DifferentialDriveKinematics(trackWidth);
@@ -92,8 +94,8 @@ public class Drive extends SubsystemBase {
   public void periodic() {
     io.updateInputs(inputs);
     gyroIO.updateInputs(gyroInputs);
-    Logger.processInputs("Drive", inputs);
-    Logger.processInputs("Drive/Gyro", gyroInputs);
+    // Logger.processInputs("Drive", inputs);
+    // Logger.processInputs("Drive/Gyro", gyroInputs);
 
     // Update gyro angle
     if (gyroInputs.connected) {

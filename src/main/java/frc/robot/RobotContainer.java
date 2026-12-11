@@ -22,7 +22,6 @@ import frc.robot.subsystems.drive.DriveIOSpark;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
-import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
@@ -65,7 +64,7 @@ public class RobotContainer {
         // Sim robot, instantiate physics sim IO implementations
         drive = new Drive(new DriveIOSim(), new GyroIO() {});
         transferSubsystem = new TransferSubsystem(new TransferIO() {});
-        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIO() {});
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSim() {});
         break;
 
       default:

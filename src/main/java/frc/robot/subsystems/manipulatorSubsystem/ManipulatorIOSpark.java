@@ -94,6 +94,8 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     manipulatorInputs.linearActuatorPosition = linearActuatorEncoder.getPosition();
     manipulatorInputs.pivotPosition = pivotEncoder.getPosition();
 
+    manipulatorInputs.linearActuatorAtSetpoint = linearActuatorController.isAtSetpoint();
+    manipulatorInputs.pivotAtSetpoint = pivotMotorController.isAtSetpoint();
     if (limitSwitch.get()) {
       //
       // pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWNRETRACTED.pivotPosition);
