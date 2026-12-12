@@ -11,6 +11,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj.DigitalInput;
+import org.littletonrobotics.junction.AutoLogOutput;
 
 public class ManipulatorIOSpark implements ManipulatorIO {
   private final SparkMax pivotMotor =
@@ -28,9 +29,11 @@ public class ManipulatorIOSpark implements ManipulatorIO {
   private final SparkClosedLoopController linearActuatorController =
       linearActuatorMotor.getClosedLoopController();
 
-  private final DigitalInput limitSwitch = new DigitalInput(1);
+  private final DigitalInput limitSwitch;
 
   public ManipulatorIOSpark() {
+    limitSwitch = new DigitalInput(1);
+
     var pivotConfig = new SparkMaxConfig();
     pivotConfig.idleMode(IdleMode.kBrake);
     pivotConfig.inverted(true);
@@ -43,6 +46,8 @@ public class ManipulatorIOSpark implements ManipulatorIO {
             ManipulatorConstants.pivotPidP,
             ManipulatorConstants.pivotPidI,
             ManipulatorConstants.pivotPidD)
+        // .allowedClosedLoopError(ManipulatorConstants.allowedClosedLoopEror,
+        // ClosedLoopSlot.kSlot0)
         .feedForward
         .kS(ManipulatorConstants.pivotFeedForwardKS)
         .kCos(ManipulatorConstants.pivotFeedForwardKCos)
@@ -52,7 +57,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
         .maxMotion
         .cruiseVelocity(ManipulatorConstants.pivotMaxVelocity)
         .maxAcceleration(ManipulatorConstants.pivotMaxAcceleration)
-        .allowedProfileError(0.1);
+        .allowedProfileError(ManipulatorConstants.allowedClosedLoopEror);
     pivotMotor.configure(
         pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
@@ -74,7 +79,7 @@ public class ManipulatorIOSpark implements ManipulatorIO {
         .maxMotion
         .cruiseVelocity(ManipulatorConstants.actuatorMaxVelocity)
         .maxAcceleration(ManipulatorConstants.actuatorMaxAcceleration)
-        .allowedProfileError(0.1);
+        .allowedProfileError(0.05);
     lAConfig.inverted(true);
     lAConfig
         .alternateEncoder
@@ -86,17 +91,18 @@ public class ManipulatorIOSpark implements ManipulatorIO {
     linearActuatorMotor.configure(
         lAConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-    pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWN.pivotPosition);
+    pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWNRETRACTED.pivotPosition);
   }
 
+  @AutoLogOutput
   @Override
   public void updateInputs(ManipulatorInputs manipulatorInputs) {
     manipulatorInputs.linearActuatorPosition = linearActuatorEncoder.getPosition();
     manipulatorInputs.pivotPosition = pivotEncoder.getPosition();
 
     if (limitSwitch.get()) {
-      //
-      // pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWNRETRACTED.pivotPosition);
+      System.out.println("PUSHED");
+      pivotEncoder.setPosition(ManipulatorConstants.ArmPositions.ARMDOWNRETRACTED.pivotPosition);
     }
   }
 

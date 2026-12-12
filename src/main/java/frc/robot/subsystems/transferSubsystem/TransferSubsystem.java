@@ -106,7 +106,7 @@ public class TransferSubsystem extends SubsystemBase {
         break;
       case STOP:
         io.setIntakeSpeed(0);
-        io.setServoSpeed(0.5);
+        io.setServoSpeed(0);
     }
   }
 }

@@ -1,9 +1,13 @@
 package frc.robot.subsystems.transferSubsystem;
 
 import frc.robot.subsystems.transferSubsystem.TransferConstants.FlipperPosition;
+import org.littletonrobotics.junction.AutoLog;
 
 public interface TransferIO {
-  public class TransferInputs {}
+  @AutoLog
+  public class TransferInputs {
+    public double FlipperPosition;
+  }
 
   public default void updateInputs(TransferInputs transferInputs) {}
 

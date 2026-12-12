@@ -5,9 +5,6 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO.ManipulatorInputs;
-import frc.robot.util.MathUtil;
-import pabeles.concurrency.ConcurrencyOps.Reset;
-
 import org.littletonrobotics.junction.AutoLogOutput;
 
 public class ManipulatorSubsystem extends SubsystemBase {
@@ -76,20 +73,21 @@ public class ManipulatorSubsystem extends SubsystemBase {
   private void goToDesiredPivotPos() {
     io.updatePivotPidLoop(armPositionDesired.pivotPosition);
   }
-  
+
   @AutoLogOutput
   @Override
   public void periodic() {
     io.updateInputs(inputs);
-
+    SmartDashboard.putNumber("Target Arm Position", armPositionDesired.pivotPosition);
+    SmartDashboard.putNumber("Pivot Encoder Value", inputs.pivotPosition);
+    SmartDashboard.putNumber("Linear Actuator Position", inputs.linearActuatorPosition);
     if (!atDesiredPosition()) {
-      if (inputs.linearActuatorPosition == 0) {
+      if (inputs.linearActuatorPosition < ManipulatorConstants.actuatorRetractedTolerance) {
         // Happens when LA is fully retracted, pivot goes to location
         goToDesiredPivotPos();
         retractLinearActuator();
-        if (MathUtil.roundToNearestIncrement(
-                inputs.pivotPosition, ManipulatorConstants.correctPivotPosPadding)
-            == armPositionDesired.pivotPosition) {
+        if (Math.abs(inputs.pivotPosition - armPositionDesired.pivotPosition)
+            < ManipulatorConstants.correctPivotPosPadding) {
           // sets last arm position to the desired arm position when pivot gets close enough to
           // correct location
           armPositionLast = armPositionDesired;
@@ -103,7 +101,6 @@ public class ManipulatorSubsystem extends SubsystemBase {
       // when at desired position it extends/holds LA while holding pivot position
       goToDesiredLinearActuatorPos();
       goToLastPivotPosition();
-      
     }
   }
 }

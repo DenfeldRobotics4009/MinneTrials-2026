@@ -1,6 +1,9 @@
 package frc.robot.subsystems.manipulatorSubsystem;
 
+import org.littletonrobotics.junction.AutoLog;
+
 public interface ManipulatorIO {
+  @AutoLog
   public class ManipulatorInputs {
     public double linearActuatorPosition;
     public double pivotPosition;

@@ -3,6 +3,7 @@ package frc.robot.subsystems.manipulatorSubsystem;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.sim.SparkAbsoluteEncoderSim;
+import com.revrobotics.sim.SparkRelativeEncoderSim;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
@@ -26,7 +27,7 @@ public class ManipulatorIOSim implements ManipulatorIO {
       new SparkSim(linearActuatorMotor, DCMotor.getNeo550(1));
   private final SparkSim manipulatorMotorSim = new SparkSim(manipulatorMotor, DCMotor.getNeo550(1));
 
-  private final SparkAbsoluteEncoderSim pivotEncoderSim = pivotMotorSim.getAbsoluteEncoderSim();
+  private final SparkRelativeEncoderSim pivotEncoderSim = pivotMotorSim.getRelativeEncoderSim();
   private final SparkAbsoluteEncoderSim linearActuatorEncoderSim =
       linearActuatorMotorSim.getAbsoluteEncoderSim();
 

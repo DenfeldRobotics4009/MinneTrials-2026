@@ -3,12 +3,13 @@ package frc.robot.subsystems.manipulatorSubsystem;
 public class ManipulatorConstants {
   // TODO tune these values to the correct heights of where the encoder says
   // creates the different locations for the arm
+  // LINEAR ACTUATOR 0 is 1&3/4 in. from wood plate to black part of arm
   public enum ArmPositions {
-    ARMDOWNRETRACTED(-9, 0),
+    ARMDOWNRETRACTED(-9.15, 0),
     ARMDOWN(-9, 8),
-    ARMLOW(-.3, 8),
-    ARMMEDIUM(0, 8),
-    ARMHIGH(.3, 8);
+    ARMLOW(-0.3, 8),
+    ARMMEDIUM(2.95, 0),
+    ARMHIGH(5.04, 8.1);
     public final double pivotPosition;
     public final double linearActuatorPosition;
 
@@ -26,9 +27,9 @@ public class ManipulatorConstants {
   // TODO tune to slime out owen
   public static final double manipulatorMotorSpeed = 0.4009;
 
-  public static final double actuatorPidP = 0.32;
-  public static final double actuatorPidI = 0.001;
-  public static final double actuatorPidD = 0.07;
+  public static final double actuatorPidP = 0.5;
+  public static final double actuatorPidI = 0.0;
+  public static final double actuatorPidD = 50;
   public static final double actuatorMaxVelocity = 500;
   public static final double actuatorMaxAcceleration = 1000;
 
@@ -41,7 +42,9 @@ public class ManipulatorConstants {
   public static final double pivotFeedForwardKS = 0.15;
   public static final double pivotFeedForwardKCos = 0.25;
   public static final double pivotFeedForwardKCosRatio = 0.027777;
+  public static final double allowedClosedLoopEror = 0.1;
 
   // TODO TUNE THIS
-  public static final double correctPivotPosPadding = 1;
+  public static final double correctPivotPosPadding = 0.1;
+  public static final double actuatorRetractedTolerance = 0.1;
 }
