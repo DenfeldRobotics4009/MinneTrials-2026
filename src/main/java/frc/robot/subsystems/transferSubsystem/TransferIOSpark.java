@@ -4,52 +4,69 @@ import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.FeedbackSensor;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import edu.wpi.first.wpilibj.Servo;
+// import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants;
 import frc.robot.subsystems.transferSubsystem.TransferConstants.FlipperPosition;
 
 public class TransferIOSpark implements TransferIO {
-  private final SparkMax transferMotor =
-      new SparkMax(TransferConstants.transferMotorID, MotorType.kBrushless);
-  private final Servo gearboxServo = new Servo(TransferConstants.gearboxServoID);
-  private final AbsoluteEncoder flipperEncoder = transferMotor.getAbsoluteEncoder();
+  private final SparkMax intakeMotor =
+      new SparkMax(TransferConstants.intakeMotorID, MotorType.kBrushless);
+  // private final Servo gearboxServo = new Servo(TransferConstants.gearboxServoID);
+  private final SparkMax flipperMotor =
+      new SparkMax(TransferConstants.flipperMotorID, MotorType.kBrushless);
+  private final AbsoluteEncoder flipperEncoder = flipperMotor.getAbsoluteEncoder();
 
-  private final SparkClosedLoopController transferMotorController =
-      transferMotor.getClosedLoopController();
+  private final SparkClosedLoopController flipperMotorController =
+      flipperMotor.getClosedLoopController();
 
   public TransferIOSpark() {
-    var config = new SparkMaxConfig();
-    config.idleMode(IdleMode.kBrake);
-    config.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder, transferMotor.getDeviceId());
-    config.closedLoop.pid(
+    var flipperConfig = new SparkMaxConfig();
+    flipperConfig.idleMode(IdleMode.kBrake);
+    flipperConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder);
+    flipperConfig.closedLoop.pid(
         TransferConstants.flipperPidP,
         TransferConstants.flipperPidI,
         TransferConstants.flipperPidD);
-    config.inverted(true);
-    transferMotor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    flipperConfig
+        .inverted(false)
+        .closedLoop
+        .maxMotion
+        .cruiseVelocity(TransferConstants.flipperMaxVelocity)
+        .maxAcceleration(TransferConstants.flipperMaxAcceleration);
+    // .allowedProfileError(TransferConstants.allowedClosedLoopEror);
+    flipperMotor.configure(
+        flipperConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     // gearboxServo.set(0);
+
   }
 
   @Override
   public void setIntakeSpeed(double speed) {
-    transferMotor.set(speed);
+    intakeMotor.set(speed);
   }
 
   @Override
   public void updateFlipperPosition(FlipperPosition flipperPosition) {
-    transferMotorController.setSetpoint(flipperPosition.flipperPosition, ControlType.kPosition);
+    if (flipperPosition == FlipperPosition.FlipUp
+        && flipperEncoder.getPosition() < FlipperPosition.FlipUp.flipperPosition) {
+      flipperMotor.set(.15);
+    } else if (flipperPosition == FlipperPosition.FlipDown
+        && flipperEncoder.getPosition() > FlipperPosition.FlipDown.flipperPosition) {
+      flipperMotor.set(-.1);
+    } else {
+      flipperMotor.set(0);
+    }
   }
 
-  @Override
-  public void setServoSpeed(double speed) {
-    // gearboxServo.setBoundsMicroseconds(2000, 0, 0, 0, 1000);
-    gearboxServo.set(speed);
-  }
+  // @Override
+  // public void setServoPosition(double position) {
+  //   // gearboxServo.setBoundsMicroseconds(2000, 0, 0, 0, 1000);
+  //   gearboxServo.set(position);
+  // }
 
   @Override
   public double getFlipperEncoder() {

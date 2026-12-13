@@ -117,7 +117,7 @@ public class DriveIOSpark implements DriveIO {
   @Override
   public void setVoltage(double leftVolts, double rightVolts) {
     leftLeader.setVoltage(leftVolts);
-    rightLeader.setVoltage(rightVolts);
+    rightLeader.setVoltage(rightVolts * 1.08);
   }
 
   @Override

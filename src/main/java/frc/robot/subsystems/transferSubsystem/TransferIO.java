@@ -13,7 +13,7 @@ public interface TransferIO {
 
   public default void updateFlipperPosition(FlipperPosition flipperPosition) {}
 
-  public default void setServoSpeed(double speed) {}
+  // public default void setServoPosition(double position) {}
 
   public default void setIntakeSpeed(double speed) {}
 
