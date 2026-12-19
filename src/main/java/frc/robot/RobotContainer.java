@@ -21,6 +21,11 @@ import frc.robot.subsystems.drive.DriveIOSim;
 import frc.robot.subsystems.drive.DriveIOSpark;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIOPigeon2;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSpark;
+import frc.robot.subsystems.manipulatorSubsystem.ManipulatorSubsystem;
 // import frc.robot.subsystems.manipulatorSubsystem.ManipulatorConstants.ArmPositions;
 // import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIO;
 // import frc.robot.subsystems.manipulatorSubsystem.ManipulatorIOSim;
@@ -42,7 +47,7 @@ public class RobotContainer {
   // Subsystems
   private final Drive drive;
   private final TransferSubsystem transferSubsystem;
-  // private final ManipulatorSubsystem manipulatorSubsystem;
+  private final ManipulatorSubsystem manipulatorSubsystem;
 
   // Controllers
   private final CommandXboxController controllerOperator = new CommandXboxController(1);
@@ -58,21 +63,21 @@ public class RobotContainer {
         // Real robot, instantiate hardware IO implementations
         drive = new Drive(new DriveIOSpark(), new GyroIOPigeon2());
         transferSubsystem = new TransferSubsystem(new TransferIOSpark() {});
-        // manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSpark());
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSpark());
         break;
 
       case SIM:
         // Sim robot, instantiate physics sim IO implementations
         drive = new Drive(new DriveIOSim(), new GyroIO() {});
         transferSubsystem = new TransferSubsystem(new TransferIO() {});
-        // manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIO() {});
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIO() {});
         break;
 
       default:
         // Replayed robot, disable IO implementations
         drive = new Drive(new DriveIO() {}, new GyroIO() {});
         transferSubsystem = new TransferSubsystem(new TransferIOSim());
-        // manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSim());
+        manipulatorSubsystem = new ManipulatorSubsystem(new ManipulatorIOSim());
         break;
     }
 
@@ -123,33 +128,33 @@ public class RobotContainer {
     // controllerOperator.pov(180).onFalse(transferSubsystem.endServoTest(0.5));
 
     // Toggle the transfer flipper
-    // controllerDrive.a().onTrue(transferSubsystem.toggleFlipper());
+    controllerDrive.a().onTrue(transferSubsystem.toggleFlipper());
 
     // Set the Arm position
-    // controllerOperator
-    //     .a()
-    //     .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWNRETRACTED,
-    // transferSubsystem));
-    // controllerOperator
-    //     .b()
-    //     .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMMEDIUM, transferSubsystem));
-    // controllerOperator
-    //     .x()
-    //     .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMLOW, transferSubsystem));
-    // controllerOperator
-    //     .y()
-    //     .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMHIGH, transferSubsystem));
+    controllerOperator
+        .a()
+        .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWNRETRACTED,
+    transferSubsystem));
+    controllerOperator
+        .b()
+        .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMMEDIUM, transferSubsystem));
+    controllerOperator
+        .x()
+        .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMLOW, transferSubsystem));
+    controllerOperator
+        .y()
+        .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMHIGH, transferSubsystem));
 
     // set manipulator motor speed
-    // controllerOperator.leftTrigger(0.1).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
+    controllerOperator.leftTrigger(0.1).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
     // // intake manipulator without going down
-    // controllerOperator.pov(0).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
+    controllerOperator.pov(0).whileTrue(manipulatorSubsystem.intakeManipulatorCommand());
     // // extends LA to pick up piece
-    // controllerOperator
-    //     .leftTrigger(0.1)
-    //     .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWN, transferSubsystem));
+    controllerOperator
+        .leftTrigger(0.1)
+        .onTrue(manipulatorSubsystem.settarget(ArmPositions.ARMDOWN, transferSubsystem));
     // // GGGGOOOOOOOOOOOOOOOOOOOOOOOAAAAAAAAAAAAAAAAAALLLLLLLLLLLLLLLLLLLLLL!!!!!!!!!!!!!!
-    // controllerDrive.rightTrigger(0.1).whileTrue(manipulatorSubsystem.outtakeManipulatorCommand());
+    controllerDrive.rightTrigger(0.1).whileTrue(manipulatorSubsystem.outtakeManipulatorCommand());
   }
 
   /**
